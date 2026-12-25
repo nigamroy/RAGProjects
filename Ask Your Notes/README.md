@@ -37,11 +37,21 @@ Keep `.env` excluded from Git. Place UTF-8 `.txt` files in `notes/`.
 
 ## Run
 
+### CLI
+
 ```bash
 python main.py
 ```
 
 Ask questions about your notes. Type `exit` to quit.
+
+### Streamlit UI
+
+```bash
+streamlit run app.py
+```
+
+Includes a cached vector index, adjustable `top-k` slider, passage inspection toggle, sidebar note list, one-click sample questions, and chat history.
 
 ## Workflow
 
