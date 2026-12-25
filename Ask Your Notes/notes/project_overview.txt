@@ -1,0 +1,12 @@
+Project Name: KestrelFlow (Internal Codename: KF-ColdChain, v1.4)
+
+Purpose:
+KestrelFlow is a predictive maintenance machine learning system designed to forecast thermal excursions in commercial cold-chain refrigeration units. By identifying at-risk units up to 24 hours before temperatures drift out of compliance, regional grocery depots can dispatch technicians proactively, reduce spoilage of perishable inventory, and lower emergency repair costs.
+
+Dataset:
+The project uses `depot_telemetry_2025_v3.parquet`, containing 48,600 hourly sensor records collected from 142 walk-in refrigeration units across 9 regional depots in the Pacific Northwest between January 1, 2025 and December 31, 2025. Each row includes 18 engineered and raw telemetry features, such as evaporator coil temperature (`evaporator_coil_temp_c`), compressor current draw (`compressor_current_amps`), refrigerant pressure delta (`refrigerant_pressure_delta_kpa`), ambient bay temperature (`ambient_bay_temp_c`), hourly door-open count (`door_open_count_1h`), defrost cycle duration (`defrost_duration_min`), relative humidity (`relative_humidity_pct`), and unit age in months (`unit_age_months`).
+
+Data is split chronologically to prevent leakage: 70% training (34,020 rows), 15% validation (7,290 rows), and 15% held-out test (7,290 rows). The positive class rate is 6.4%, making precision-recall metrics more informative than raw accuracy.
+
+Target Variable:
+The binary target variable is `excursion_24h` (integer `0` or `1`). It equals `1` if the refrigeration unit's internal chamber exceeds 4.5°C for more than 20 consecutive minutes at any point during the following 24 hours, and `0` otherwise.

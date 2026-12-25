@@ -1,0 +1,19 @@
+Deployment Notes: KestrelFlow v1.4 (Model: kf-xgb-tuned-r4)
+
+API Endpoint:
+Predictions are served by a containerized FastAPI service behind Envoy on port 8443:
+- Inference: `POST https://api.kestrelflow.internal/v1/predict/excursion`
+- Health Check: `GET https://api.kestrelflow.internal/v1/health`
+- Model Artifact: `s3://kestrelflow-models/kf-xgb-tuned-r4/model.json`
+- Authentication: Requests must include a valid `X-Kestrel-API-Key` header.
+
+Expected Inputs:
+The endpoint accepts a JSON object (or an array for batch scoring) containing `unit_id` (string), `depot_code` (string), `timestamp_utc` (ISO-8601 string), and the 18 numeric telemetry features used in training—including `evaporator_coil_temp_c`, `refrigerant_pressure_delta_kpa`, `compressor_current_amps`, `ambient_bay_temp_c`, `door_open_count_1h`, `defrost_duration_min`, `relative_humidity_pct`, and `unit_age_months`.
+
+The response returns `excursion_24h_probability` (float from 0.0 to 1.0), `alert_triggered` (boolean, `true` when probability >= 0.42), `model_version` (`kf-xgb-tuned-r4`), and `latency_ms`. Typical p95 latency in staging is 5.7 ms, well inside the 25 ms SLA.
+
+Known Limitations:
+1. Cold-Start & Geography: Prediction quality degrades for newly installed units (`unit_age_months < 3`) and facilities outside the Pacific Northwest climate band, since training covered only 9 regional depots.
+2. Sensor Dropouts: Missing `refrigerant_pressure_delta_kpa` values fall back to depot-level median imputation, reducing recall; payloads missing more than 3 telemetry features are rejected with HTTP 422.
+3. Request Limits: The API enforces a maximum batch size of 100 units per request; larger batches return HTTP 413.
+4. Summer Defrost False Positives: False-positive alerts rise by roughly 11% during heavy scheduled defrost cycles when ambient bay temperatures exceed 31°C.

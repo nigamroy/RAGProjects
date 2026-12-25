@@ -1,0 +1,23 @@
+Experiment Run ID: exp-kf-2026-0214
+Evaluation Dataset: Held-out chronological test split of `depot_telemetry_2025_v3.parquet` (7,290 rows, 6.4% positive class rate, random seed 42).
+Primary Metric: PR-AUC (chosen due to class imbalance), alongside ROC-AUC, F1-score, Precision, Recall, and p95 inference latency.
+
+Models Tested:
+1. Logistic Regression (Baseline, L2 penalty, C=0.5)
+   - PR-AUC: 0.512 | ROC-AUC: 0.784 | F1: 0.486
+   - Precision: 0.441 | Recall: 0.542 | p95 Latency: 1.8 ms
+
+2. Random Forest (n_estimators=300, max_depth=14)
+   - PR-AUC: 0.694 | ROC-AUC: 0.891 | F1: 0.663
+   - Precision: 0.638 | Recall: 0.690 | p95 Latency: 18.4 ms
+
+3. LightGBM (kf-lgbm-v2, num_leaves=63, learning_rate=0.04)
+   - PR-AUC: 0.748 | ROC-AUC: 0.923 | F1: 0.721
+   - Precision: 0.695 | Recall: 0.749 | p95 Latency: 4.2 ms
+
+4. XGBoost (kf-xgb-tuned-r4, max_depth=6, learning_rate=0.03, scale_pos_weight=14.6)
+   - PR-AUC: 0.761 | ROC-AUC: 0.931 | F1: 0.738
+   - Precision: 0.712 | Recall: 0.766 | p95 Latency: 5.7 ms
+
+Selected Model:
+We selected XGBoost (`kf-xgb-tuned-r4`) for production in KestrelFlow v1.4. It achieved the highest PR-AUC (0.761) and Recall (0.766), improving PR-AUC by +0.013 over LightGBM and +0.249 over the Logistic Regression baseline. Its p95 inference latency of 5.7 ms comfortably satisfies our 25 ms service SLA. On the validation split, the optimal classification threshold for `excursion_24h` was tuned to 0.42. The top three SHAP features driving predictions are `evaporator_coil_temp_c`, `refrigerant_pressure_delta_kpa`, and `compressor_current_amps`.

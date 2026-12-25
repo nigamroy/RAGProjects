@@ -1,0 +1,6 @@
+langchain-google-genai>=4.2.4
+python-dotenv
+langchain-core
+langchain-text-splitters
+streamlit
+streamlit
