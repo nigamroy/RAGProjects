@@ -1,0 +1,306 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1866 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 60 740 Tm
+(Classification Notes - Logistic Regression) Tj
+ET
+BT
+/F1 10 Tf
+1 0 0 1 60 718 Tm
+(Physical PDF Page 1 of 3  |  Topic: Probabilistic Binary Classification) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 692 Tm
+(1. From Linear Scores to Probabilities) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 674 Tm
+(Logistic regression predicts the probability that an instance belongs to the positive) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 659.5 Tm
+(class \(y = 1\) by passing a linear score z = b0 + b^T x through the sigmoid function: p) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 645.0 Tm
+(= 1 / \(1 + exp\(-z\)\).) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 622.5 Tm
+(The sigmoid maps any real number into the interval \(0, 1\). A linear decision boundary) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 608.0 Tm
+(occurs where z = 0, corresponding to a default threshold of p = 0.50.) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 579.5 Tm
+(2. Log-Odds and Loss Function) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 561.5 Tm
+(The logit transform ln\(p / \(1 - p\)\) equals the linear score z. Thus, each one-unit) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 547.0 Tm
+(increase in feature x_j changes the log-odds of the positive class by b_j \(and) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 532.5 Tm
+(multiplies the odds by exp\(b_j\)\).) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 510.0 Tm
+(Instead of OLS, logistic regression minimizes binary cross-entropy \(log loss\), which) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 495.5 Tm
+(heavily penalizes confident wrong predictions.) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 467.0 Tm
+(3. Regularization in Logistic Regression) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 449.0 Tm
+(In scikit-learn, the parameter C is the inverse of regularization strength \(C = 1 /) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 434.5 Tm
+(alpha\). Smaller C values enforce stronger regularization and prevent extreme weights) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 420.0 Tm
+(on separable data.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 1827 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 60 740 Tm
+(Classification Notes - Tree-Based Classifiers) Tj
+ET
+BT
+/F1 10 Tf
+1 0 0 1 60 718 Tm
+(Physical PDF Page 2 of 3  |  Topic: Decision Trees, Random Forests, and Boosting) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 692 Tm
+(1. Decision Trees) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 674 Tm
+(A decision tree recursively partitions feature space using axis-aligned splits that) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 659.5 Tm
+(maximize purity gain, measured by Gini impurity or Shannon entropy.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 637.0 Tm
+(Unpruned trees have low bias and high variance; controlling max_depth and) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 622.5 Tm
+(min_samples_leaf helps prevent overfitting.) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 594.0 Tm
+(2. Random Forests \(Bagging\)) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 576.0 Tm
+(Random forests train an ensemble of decorrelated trees on bootstrap samples of the) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 561.5 Tm
+(training data, considering only a random subset of features at each split.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 539.0 Tm
+(Averaging predicted probabilities across trees sharply reduces variance without) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 524.5 Tm
+(requiring heavy feature scaling.) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 496.0 Tm
+(3. Gradient Boosting) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 478.0 Tm
+(Gradient boosting builds trees sequentially, where each new tree fits the negative) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 463.5 Tm
+(gradient \(pseudo-residuals\) of the loss function from the previous ensemble.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 441.0 Tm
+(Algorithms such as XGBoost and LightGBM achieve strong accuracy on tabular datasets.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 426.5 Tm
+(Lowering learning_rate while tuning n_estimators and max_depth improves) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 412.0 Tm
+(generalization.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 1487 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 60 740 Tm
+(Classification Notes - Decision Thresholds & Imbalance) Tj
+ET
+BT
+/F1 10 Tf
+1 0 0 1 60 718 Tm
+(Physical PDF Page 3 of 3  |  Topic: Handling Skewed Classes) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 692 Tm
+(1. Why Default Threshold 0.50 Often Fails) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 674 Tm
+(When positive events are rare \(for example, 5% fraud or 6.4% equipment failure\), a) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 659.5 Tm
+(classifier using the default 0.50 threshold may achieve high accuracy by predicting) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 645.0 Tm
+(the negative class almost everywhere while missing most true positives.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 622.5 Tm
+(Lower thresholds increase recall at the cost of more false positives; higher) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 608.0 Tm
+(thresholds increase precision while risking missed positives.) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 579.5 Tm
+(2. Imbalance Mitigation Strategies) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 561.5 Tm
+(Class weighting \(such as class_weight='balanced' or scale_pos_weight in XGBoost\)) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 547.0 Tm
+(penalizes errors on the minority class more heavily during training.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 524.5 Tm
+(Resampling techniques include random undersampling of the majority class and synthetic) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 510.0 Tm
+(oversampling \(SMOTE\) applied strictly inside each training fold to prevent data) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 495.5 Tm
+(leakage.) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000134 00000 n 
+0000000231 00000 n 
+0000000333 00000 n 
+0000002251 00000 n 
+0000002387 00000 n 
+0000004266 00000 n 
+0000004402 00000 n 
+0000005941 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+6078
+%%EOF

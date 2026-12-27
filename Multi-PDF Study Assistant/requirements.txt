@@ -1,0 +1,6 @@
+langchain-core
+langchain-text-splitters
+langchain-chroma
+langchain-google-genai>=4.2.4
+pypdf
+python-dotenv

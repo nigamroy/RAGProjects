@@ -1,0 +1,331 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 2123 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 60 740 Tm
+(Regression Notes - Linear Regression & OLS) Tj
+ET
+BT
+/F1 10 Tf
+1 0 0 1 60 718 Tm
+(Physical PDF Page 1 of 3  |  Topic: Supervised Continuous Prediction) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 692 Tm
+(1. Core Objective) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 674 Tm
+(Linear regression models a continuous target variable y as a weighted sum of input) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 659.5 Tm
+(features x plus an intercept term: y_hat = b0 + b1*x1 + b2*x2 + ... + bp*xp.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 637.0 Tm
+(Ordinary Least Squares \(OLS\) chooses coefficients that minimize the Residual Sum of) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 622.5 Tm
+(Squares \(RSS\), defined as the sum of \(y_i - y_hat_i\)^2 across all training examples.) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 594.0 Tm
+(2. Key Assumptions of OLS) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 576.0 Tm
+(Linearity: The expected value of y changes linearly with each predictor.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 553.5 Tm
+(Independence: Residual errors are uncorrelated across observations. Time-series data) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 539.0 Tm
+(often violates this assumption and shows autocorrelation.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 516.5 Tm
+(Homoscedasticity: Residuals exhibit constant variance across all fitted values. A) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 502.0 Tm
+(funnel-shaped residual plot signals heteroscedasticity.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 479.5 Tm
+(Normality of Errors: Residuals are approximately normally distributed, which supports) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 465.0 Tm
+(valid confidence intervals and hypothesis tests.) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 436.5 Tm
+(3. Interpreting Coefficients) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 418.5 Tm
+(Each slope coefficient b_j measures the expected change in y for a one-unit increase) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 404.0 Tm
+(in feature x_j, holding all other predictors constant.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 381.5 Tm
+(Standardizing features \(mean 0, standard deviation 1\) makes coefficient magnitudes) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 367.0 Tm
+(comparable across different measurement scales.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2002 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 60 740 Tm
+(Regression Notes - Regularization \(Ridge & Lasso\)) Tj
+ET
+BT
+/F1 10 Tf
+1 0 0 1 60 718 Tm
+(Physical PDF Page 2 of 3  |  Topic: Controlling Overfitting and Multicollinearity) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 692 Tm
+(1. Why Regularize?) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 674 Tm
+(When features are highly correlated \(multicollinearity\) or when the number of features) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 659.5 Tm
+(approaches the sample size, OLS produces high-variance coefficient estimates that) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 645.0 Tm
+(overfit training noise.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 622.5 Tm
+(Regularization adds a penalty proportional to coefficient magnitude directly to the) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 608.0 Tm
+(loss function, trading a small increase in bias for a substantial reduction in) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 593.5 Tm
+(variance.) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 565.0 Tm
+(2. Ridge Regression \(L2 Penalty\)) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 547.0 Tm
+(Ridge minimizes RSS + alpha * sum\(b_j^2\). Ridge generally shrinks coefficients without) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 532.5 Tm
+(producing sparse solutions. Lasso can set coefficients exactly to zero.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 510.0 Tm
+(Ridge is especially effective when many small features contribute to the prediction or) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 495.5 Tm
+(when predictors are strongly collinear.) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 467.0 Tm
+(3. Lasso Regression \(L1 Penalty\)) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 449.0 Tm
+(Lasso minimizes RSS + alpha * sum\(|b_j|\). Because the L1 diamond constraint has sharp) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 434.5 Tm
+(corners along the coordinate axes, Lasso sets weak coefficients to exactly zero.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 412.0 Tm
+(This built-in sparsity makes Lasso useful for automatic feature selection. Elastic Net) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 397.5 Tm
+(combines both L1 and L2 penalties using a mixing parameter l1_ratio.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 1663 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 60 740 Tm
+(Regression Notes - Diagnostics & Error Metrics) Tj
+ET
+BT
+/F1 10 Tf
+1 0 0 1 60 718 Tm
+(Physical PDF Page 3 of 3  |  Topic: Evaluating Regression Fit) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 692 Tm
+(1. Common Regression Metrics) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 674 Tm
+(Mean Absolute Error \(MAE\): Average of |y_i - y_hat_i|. Expressed in the original) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 659.5 Tm
+(target units and robust to large outliers.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 637.0 Tm
+(Mean Squared Error \(MSE\): Average of \(y_i - y_hat_i\)^2. Penalizes large errors) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 622.5 Tm
+(quadratically, making it sensitive to outliers.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 600.0 Tm
+(Root Mean Squared Error \(RMSE\): Square root of MSE, restoring the original target) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 585.5 Tm
+(units while retaining sensitivity to large errors.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 563.0 Tm
+(R-squared \(R2\): Proportion of target variance explained by the model, computed as 1 -) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 548.5 Tm
+(\(RSS / TSS\). Adjusted R2 penalizes adding uninformative features.) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 520.0 Tm
+(2. Diagnostic Checks) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 502.0 Tm
+(Always inspect a residual-versus-fitted plot. Curved patterns suggest missing) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 487.5 Tm
+(nonlinear terms or interaction features.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 465.0 Tm
+(Variance Inflation Factor \(VIF\) detects multicollinearity; a VIF above 10 commonly) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 450.5 Tm
+(indicates severe collinearity requiring feature removal or Ridge regularization.) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000134 00000 n 
+0000000231 00000 n 
+0000000333 00000 n 
+0000002508 00000 n 
+0000002644 00000 n 
+0000004698 00000 n 
+0000004834 00000 n 
+0000006549 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+6686
+%%EOF

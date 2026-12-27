@@ -1,0 +1,286 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1843 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 60 740 Tm
+(Model Evaluation - Confusion Matrix & Core Metrics) Tj
+ET
+BT
+/F1 10 Tf
+1 0 0 1 60 718 Tm
+(Physical PDF Page 1 of 3  |  Topic: Binary Classification Metrics) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 692 Tm
+(1. Confusion Matrix Outcomes) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 674 Tm
+(True Positive \(TP\): Actual positive predicted as positive. False Positive \(FP\): Actual) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 659.5 Tm
+(negative predicted as positive \(Type I error\).) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 637.0 Tm
+(True Negative \(TN\): Actual negative predicted as negative. False Negative \(FN\): Actual) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 622.5 Tm
+(positive predicted as negative \(Type II error\).) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 594.0 Tm
+(2. Precision, Recall, and F1-Score) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 576.0 Tm
+(Precision = TP / \(TP + FP\). Answers: Of all predicted positives, how many were) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 561.5 Tm
+(actually positive? Prioritize precision when false alarms are costly.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 539.0 Tm
+(Recall \(Sensitivity\) = TP / \(TP + FN\). Answers: Of all actual positives, how many did) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 524.5 Tm
+(the model catch? Prioritize recall when missed detections are costly.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 502.0 Tm
+(F1-score is the harmonic mean of precision and recall: F1 = 2 * \(Precision * Recall\) /) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 487.5 Tm
+(\(Precision + Recall\). Unlike the arithmetic mean, F1 stays low if either metric is) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 473.0 Tm
+(poor.) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 444.5 Tm
+(3. Specificity) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 426.5 Tm
+(Specificity = TN / \(TN + FP\) measures the true negative rate. The False Positive Rate) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 412.0 Tm
+(\(FPR\) equals 1 - Specificity.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 1420 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 60 740 Tm
+(Model Evaluation - ROC-AUC vs PR-AUC) Tj
+ET
+BT
+/F1 10 Tf
+1 0 0 1 60 718 Tm
+(Physical PDF Page 2 of 3  |  Topic: Threshold-Independent Ranking Metrics) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 692 Tm
+(1. ROC Curve and ROC-AUC) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 674 Tm
+(The Receiver Operating Characteristic \(ROC\) curve plots True Positive Rate \(Recall\)) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 659.5 Tm
+(against False Positive Rate \(1 - Specificity\) across all probability thresholds.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 637.0 Tm
+(ROC-AUC represents the probability that a randomly chosen positive example receives a) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 622.5 Tm
+(higher score than a randomly chosen negative example. A random classifier scores 0.50.) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 594.0 Tm
+(2. Precision-Recall Curve and PR-AUC) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 576.0 Tm
+(The Precision-Recall \(PR\) curve plots Precision against Recall across thresholds and) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 561.5 Tm
+(ignores true negatives \(TN\).) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 539.0 Tm
+(On severely imbalanced datasets, ROC-AUC can look overly optimistic because a large TN) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 524.5 Tm
+(count keeps FPR artificially low. PR-AUC provides a sharper signal of minority-class) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 510.0 Tm
+(performance; its random baseline equals the positive class prevalence.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 1619 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 60 740 Tm
+(Model Evaluation - Cross-Validation & Data Leakage) Tj
+ET
+BT
+/F1 10 Tf
+1 0 0 1 60 718 Tm
+(Physical PDF Page 3 of 3  |  Topic: Reliable Generalization Estimates) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 692 Tm
+(1. K-Fold and Stratified Cross-Validation) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 674 Tm
+(K-fold cross-validation splits data into k folds, training on k - 1 folds and) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 659.5 Tm
+(validating on the held-out fold, rotating k times. Common choices are k = 5 or k = 10.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 637.0 Tm
+(For imbalanced classification, always use Stratified K-Fold so every fold preserves) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 622.5 Tm
+(the original class distribution.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 600.0 Tm
+(For temporal or sequential data, use chronological \(time-series\) splits instead of) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 585.5 Tm
+(random shuffling so future observations never leak into training.) Tj
+ET
+BT
+/F2 12 Tf
+1 0 0 1 60 557.0 Tm
+(2. Preventing Data Leakage) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 539.0 Tm
+(Data leakage occurs when information from the validation or test set influences) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 524.5 Tm
+(training, inflating offline metrics that fail in production.) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 502.0 Tm
+(Common causes include fitting scalers or imputers before splitting, oversampling) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 487.5 Tm
+(before cross-validation, and using post-outcome target-derived features. Wrap all) Tj
+ET
+BT
+/F1 10.5 Tf
+1 0 0 1 60 473.0 Tm
+(preprocessing inside a pipeline fit strictly on training folds.) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000134 00000 n 
+0000000231 00000 n 
+0000000333 00000 n 
+0000002228 00000 n 
+0000002364 00000 n 
+0000003836 00000 n 
+0000003972 00000 n 
+0000005643 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+5780
+%%EOF
