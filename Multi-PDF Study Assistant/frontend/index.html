@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-PDF Study Assistant</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-subtle: #F3F1EC;
+      --sidebar-bg: #F4F2ED;
+      --border: #E5E1D8;
+      --border-strong: #D4CEC2;
+      --text: #1C1917;
+      --text-secondary: #57534E;
+      --text-muted: #78716C;
+      --accent: #B45309;
+      --accent-soft: #FEF3C7;
+      --accent-border: #F59E0B;
+      --accent-hover: #92400E;
+      --user-bubble: #1C1917;
+      --user-text: #FAF9F6;
+      --code-bg: #F5F3EE;
+      --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.05);
+      --shadow-md: 0 4px 16px rgba(28, 25, 23, 0.07);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141413;
+      --surface: #1C1B1A;
+      --surface-subtle: #242321;
+      --sidebar-bg: #181716;
+      --border: #2C2A27;
+      --border-strong: #3E3B36;
+      --text: #F5F4F0;
+      --text-secondary: #B8B3AA;
+      --text-muted: #8C877E;
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-border: rgba(245, 158, 11, 0.4);
+      --accent-hover: #FBBF24;
+      --user-bubble: #2B2926;
+      --user-text: #F5F4F0;
+      --code-bg: #22211F;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 16px;
+      gap: 20px;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #FFF;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .new-chat-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 550;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+
+    .new-chat-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pdf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pdf-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: all 0.15s ease;
+    }
+
+    .pdf-item:hover {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .pdf-item.active {
+      background: var(--surface);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pdf-name {
+      font-size: 13px;
+      font-weight: 550;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      word-break: break-word;
+    }
+
+    .pdf-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .pdf-item.active .pdf-dot {
+      background: var(--accent);
+    }
+
+    .pdf-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding-left: 14px;
+    }
+
+    .control-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .control-value {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16A34A;
+    }
+
+    /* Main chat column */
+    .main {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .topbar {
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .scope-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .scope-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 12px;
+      border: 1px solid var(--accent-border);
+    }
+
+    .chat-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 24px 140px;
+    }
+
+    .chat-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Empty / welcome state */
+    .welcome {
+      padding: 44px 12px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .welcome h1 {
+      font-size: 28px;
+      font-weight: 680;
+      letter-spacing: -0.025em;
+    }
+
+    .welcome p {
+      max-width: 520px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .suggestions {
+      margin-top: 18px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .suggestion-card {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.16s ease;
+    }
+
+    .suggestion-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .suggestion-q {
+      font-size: 13.5px;
+      font-weight: 550;
+      line-height: 1.4;
+    }
+
+    .suggestion-tag {
+      font-size: 11.5px;
+      color: var(--accent);
+      font-family: var(--font-mono);
+    }
+
+    /* Messages */
+    .message {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: fadeUp 0.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.user {
+      align-items: flex-end;
+    }
+
+    .user-bubble {
+      max-width: 82%;
+      padding: 12px 16px;
+      border-radius: 18px 18px 4px 18px;
+      background: var(--user-bubble);
+      color: var(--user-text);
+      font-size: 14.5px;
+      line-height: 1.55;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .user-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-right: 4px;
+    }
+
+    .assistant-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .assistant-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .prose {
+      font-size: 14.8px;
+      line-height: 1.68;
+      color: var(--text);
+    }
+
+    .prose p { margin-bottom: 10px; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose ul { margin: 8px 0 10px 20px; }
+    .prose li { margin-bottom: 6px; }
+    .prose code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .cite-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 650;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0 5px;
+      border-radius: 6px;
+      margin: 0 1px;
+      cursor: pointer;
+      vertical-align: 1px;
+    }
+
+    .sources-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .source-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .source-chip:hover {
+      border-color: var(--accent-border);
+      color: var(--text);
+    }
+
+    .source-chip strong {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 11.5px;
+    }
+
+    .evidence-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .evidence-toggle {
+      width: 100%;
+      padding: 9px 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 550;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .evidence-toggle:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .evidence-list {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .evidence-drawer.open .evidence-list {
+      display: flex;
+    }
+
+    .passage-card {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease;
+    }
+
+    .passage-card.highlighted {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .passage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .passage-text {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    /* Typing indicator */
+    .typing {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 2px;
+    }
+
+    .typing span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.4;
+      animation: bounce 1.1s infinite ease-in-out;
+    }
+
+    .typing span:nth-child(2) { animation-delay: 0.16s; }
+    .typing span:nth-child(3) { animation-delay: 0.32s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.8); opacity: 0.35; }
+      40% { transform: scale(1.15); opacity: 1; }
+    }
+
+    /* Floating composer */
+    .composer-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 24px 20px;
+      background: linear-gradient(to top, var(--bg) 72%, transparent);
+    }
+
+    .composer {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 10px 12px 10px 16px;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+      transition: border-color 0.15s ease;
+    }
+
+    .composer:focus-within {
+      border-color: var(--accent);
+    }
+
+    .composer textarea {
+      flex: 1;
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.5;
+      max-height: 160px;
+      min-height: 24px;
+      padding: 4px 0;
+    }
+
+    .composer textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .send-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: none;
+      background: var(--accent);
+      color: #FFF;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .send-btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .send-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .composer-hint {
+      max-width: 780px;
+      margin: 7px auto 0;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 820px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .suggestions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-left">
+          <div class="brand-mark">SA</div>
+          <div>
+            <div class="brand-title">Study Assistant</div>
+            <div class="brand-sub">Multi-PDF Grounded RAG</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="themeToggle" title="Toggle dark/light theme" aria-label="Toggle theme">◐</button>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn">
+        <span>+</span> New study chat
+      </button>
+
+      <div>
+        <div class="section-label">
+          <span>Search Scope</span>
+          <span id="pdfCountBadge">…</span>
+        </div>
+        <div class="pdf-list" id="pdfList"></div>
+      </div>
+
+      <div>
+        <div class="section-label"><span>Retrieval</span></div>
+        <div class="control-card">
+          <div>
+            <div class="control-row">
+              <span>Passages per query (k)</span>
+              <span class="control-value" id="topKValue">3</span>
+            </div>
+            <input type="range" id="topKSlider" min="1" max="6" value="3" />
+          </div>
+          <label class="toggle-row">
+            <span>Auto-expand passages</span>
+            <input type="checkbox" id="autoExpandToggle" />
+          </label>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span id="statusText">Connecting to Chroma…</span>
+        </div>
+        <div id="modelText">Model: …</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="scope-indicator">
+          <span>Searching in:</span>
+          <span class="scope-badge" id="activeScopeBadge">All PDFs</span>
+        </div>
+        <div style="font-size: 12px; color: var(--text-muted);">
+          Physical PDF page citations enabled
+        </div>
+      </header>
+
+      <div class="chat-scroll" id="chatScroll">
+        <div class="chat-inner" id="chatInner">
+          <section class="welcome" id="welcomeState">
+            <h1>Ask your study PDFs anything</h1>
+            <p>
+              Answers are strictly grounded in your indexed PDF notes with inline passage
+              citations and physical PDF page numbers.
+            </p>
+            <div class="suggestions" id="suggestionsGrid"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="composer-wrap">
+        <form class="composer" id="composerForm">
+          <textarea
+            id="questionInput"
+            rows="1"
+            placeholder="Ask a question about your PDFs..."
+            autocomplete="off"
+          ></textarea>
+          <button type="submit" class="send-btn" id="sendBtn" aria-label="Send">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+          </button>
+        </form>
+        <div class="composer-hint">
+          Press Enter to send · Shift + Enter for new line · Click any [S#] badge to inspect the cited PDF passage
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const STARTERS = [
+      { q: "How do Ridge and Lasso differ?", source: "regression_notes.pdf" },
+      { q: "Where should SMOTE be applied during cross-validation?", source: "classification_notes.pdf" },
+      { q: "Why use chronological splits for time-series data?", source: "model_evaluation.pdf" },
+      { q: "What is precision, and what was the annual project budget?", source: "" },
+    ];
+
+    const state = {
+      selectedSource: "",
+      topK: 3,
+      autoExpand: false,
+      busy: false,
+      sources: [],
+    };
+
+    const pdfList = document.getElementById("pdfList");
+    const pdfCountBadge = document.getElementById("pdfCountBadge");
+    const activeScopeBadge = document.getElementById("activeScopeBadge");
+    const statusText = document.getElementById("statusText");
+    const modelText = document.getElementById("modelText");
+    const topKSlider = document.getElementById("topKSlider");
+    const topKValue = document.getElementById("topKValue");
+    const autoExpandToggle = document.getElementById("autoExpandToggle");
+    const chatScroll = document.getElementById("chatScroll");
+    const chatInner = document.getElementById("chatInner");
+    const welcomeState = document.getElementById("welcomeState");
+    const suggestionsGrid = document.getElementById("suggestionsGrid");
+    const composerForm = document.getElementById("composerForm");
+    const questionInput = document.getElementById("questionInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const newChatBtn = document.getElementById("newChatBtn");
+    const themeToggle = document.getElementById("themeToggle");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatMarkdown(text, msgId) {
+      let html = escapeHtml(text);
+
+      // Inline code
+      html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+      // Bold
+      html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      // Inline citation badges like [S1] or [S1, S2]
+      html = html.replace(/\[(S\d+(?:\s*,\s*S\d+)*)\]/g, (_, group) => {
+        return group
+          .split(",")
+          .map((lbl) => {
+            const clean = lbl.trim();
+            return `<button type="button" class="cite-pill" data-msg="${msgId}" data-label="${clean}">[${clean}]</button>`;
+          })
+          .join(" ");
+      });
+
+      const lines = html.split("\n");
+      let out = "";
+      let inList = false;
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          if (inList) { out += "</ul>"; inList = false; }
+          continue;
+        }
+        if (/^[-*]\s+/.test(line)) {
+          if (!inList) { out += "<ul>"; inList = true; }
+          out += `<li>${line.replace(/^[-*]\s+/, "")}</li>`;
+        } else {
+          if (inList) { out += "</ul>"; inList = false; }
+          out += `<p>${line}</p>`;
+        }
+      }
+      if (inList) out += "</ul>";
+      return out || `<p>${html}</p>`;
+    }
+
+    function setScope(source) {
+      state.selectedSource = source;
+      activeScopeBadge.textContent = source || "All PDFs";
+      renderPdfList();
+    }
+
+    function renderPdfList() {
+      const totalPages = state.sources.reduce((a, s) => a + s.pages, 0);
+      const totalChunks = state.sources.reduce((a, s) => a + s.chunks, 0);
+
+      let html = `
+        <button class="pdf-item ${state.selectedSource === "" ? "active" : ""}" data-source="">
+          <span class="pdf-name"><span class="pdf-dot"></span>All PDFs</span>
+          <span class="pdf-meta">${state.sources.length} files · ${totalPages} pages · ${totalChunks} chunks</span>
+        </button>
+      `;
+
+      for (const src of state.sources) {
+        const active = state.selectedSource === src.name ? "active" : "";
+        html += `
+          <button class="pdf-item ${active}" data-source="${escapeHtml(src.name)}">
+            <span class="pdf-name"><span class="pdf-dot"></span>${escapeHtml(src.name)}</span>
+            <span class="pdf-meta">${src.pages} pages · ${src.chunks} chunks</span>
+          </button>
+        `;
+      }
+
+      pdfList.innerHTML = html;
+      pdfList.querySelectorAll(".pdf-item").forEach((btn) => {
+        btn.addEventListener("click", () => setScope(btn.dataset.source || ""));
+      });
+    }
+
+    function renderStarters() {
+      suggestionsGrid.innerHTML = STARTERS.map(
+        (item, idx) => `
+          <button type="button" class="suggestion-card" data-idx="${idx}">
+            <span class="suggestion-q">${escapeHtml(item.q)}</span>
+            <span class="suggestion-tag">Filter: ${escapeHtml(item.source || "All PDFs")}</span>
+          </button>
+        `
+      ).join("");
+
+      suggestionsGrid.querySelectorAll(".suggestion-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const item = STARTERS[Number(card.dataset.idx)];
+          setScope(item.source);
+          sendQuestion(item.q);
+        });
+      });
+    }
+
+    function scrollToBottom() {
+      chatScroll.scrollTo({ top: chatScroll.scrollHeight, behavior: "smooth" });
+    }
+
+    function appendUserMessage(question, scope) {
+      welcomeState.style.display = "none";
+      const el = document.createElement("div");
+      el.className = "message user";
+      el.innerHTML = `
+        <div class="user-bubble">${escapeHtml(question)}</div>
+        <div class="user-meta">Scope: ${escapeHtml(scope || "All PDFs")}</div>
+      `;
+      chatInner.appendChild(el);
+      scrollToBottom();
+    }
+
+    function appendLoadingMessage() {
+      const el = document.createElement("div");
+      el.className = "message assistant";
+      el.innerHTML = `
+        <div class="assistant-row">
+          <div class="avatar">SA</div>
+          <div class="assistant-body">
+            <div class="typing"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      `;
+      chatInner.appendChild(el);
+      scrollToBottom();
+      return el;
+    }
+
+    function populateAssistantMessage(el, data) {
+      const msgId = `msg_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const sources = data.sources || [];
+
+      const chipsHtml = sources.length
+        ? `<div class="sources-bar">
+            ${sources
+              .map(
+                (s) => `
+              <button type="button" class="source-chip" data-msg="${msgId}" data-label="${escapeHtml(s.label)}">
+                <strong>[${escapeHtml(s.label)}]</strong>
+                <span>${escapeHtml(s.source)} · PDF p. ${escapeHtml(s.page_number)}</span>
+              </button>
+            `
+              )
+              .join("")}
+          </div>`
+        : "";
+
+      const drawerHtml = sources.length
+        ? `<div class="evidence-drawer ${state.autoExpand ? "open" : ""}" id="drawer_${msgId}">
+            <button type="button" class="evidence-toggle">
+              <span>Inspect retrieved passages (${sources.length})</span>
+              <span>▾</span>
+            </button>
+            <div class="evidence-list">
+              ${sources
+                .map(
+                  (s) => `
+                <div class="passage-card" id="passage_${msgId}_${escapeHtml(s.label)}">
+                  <div class="passage-header">
+                    <span>[${escapeHtml(s.label)}] ${escapeHtml(s.source)} — PDF page ${escapeHtml(s.page_number)}</span>
+                    <span>${escapeHtml(s.chunk_id)}</span>
+                  </div>
+                  <div class="passage-text">${escapeHtml(s.content)}</div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>`
+        : "";
+
+      el.innerHTML = `
+        <div class="assistant-row">
+          <div class="avatar">SA</div>
+          <div class="assistant-body">
+            <div class="prose">${formatMarkdown(data.answer || "", msgId)}</div>
+            ${chipsHtml}
+            ${drawerHtml}
+          </div>
+        </div>
+      `;
+
+      const drawer = el.querySelector(`#drawer_${msgId}`);
+      if (drawer) {
+        drawer.querySelector(".evidence-toggle").addEventListener("click", () => {
+          drawer.classList.toggle("open");
+        });
+      }
+
+      el.querySelectorAll(`[data-msg="${msgId}"]`).forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!drawer) return;
+          drawer.classList.add("open");
+          drawer.querySelectorAll(".passage-card").forEach((c) => c.classList.remove("highlighted"));
+          const target = drawer.querySelector(`#passage_${msgId}_${btn.dataset.label}`);
+          if (target) {
+            target.classList.add("highlighted");
+            target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
+      });
+
+      scrollToBottom();
+    }
+
+    async function sendQuestion(rawText) {
+      const question = rawText.trim();
+      if (!question || state.busy) return;
+
+      state.busy = true;
+      sendBtn.disabled = true;
+      questionInput.value = "";
+      questionInput.style.height = "auto";
+
+      const scope = state.selectedSource;
+      appendUserMessage(question, scope);
+      const loadingEl = appendLoadingMessage();
+
+      try {
+        const res = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question,
+            source: scope || null,
+            top_k: state.topK,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          populateAssistantMessage(loadingEl, {
+            answer: `Error: ${data.error || "Request failed."}`,
+            sources: [],
+          });
+        } else {
+          populateAssistantMessage(loadingEl, data);
+        }
+      } catch (err) {
+        populateAssistantMessage(loadingEl, {
+          answer: `Network error: ${err.message}`,
+          sources: [],
+        });
+      } finally {
+        state.busy = false;
+        sendBtn.disabled = false;
+        questionInput.focus();
+      }
+    }
+
+    async function loadStatus() {
+      try {
+        const res = await fetch("/api/status");
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Status failed");
+        state.sources = data.sources || [];
+        pdfCountBadge.textContent = `${state.sources.length} PDFs`;
+        statusText.textContent = `Chroma ready · ${data.total_chunks} chunks`;
+        modelText.textContent = `Model: ${data.model}`;
+        renderPdfList();
+      } catch (err) {
+        statusText.textContent = `Index error: ${err.message}`;
+      }
+    }
+
+    composerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendQuestion(questionInput.value);
+    });
+
+    questionInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendQuestion(questionInput.value);
+      }
+    });
+
+    questionInput.addEventListener("input", () => {
+      questionInput.style.height = "auto";
+      questionInput.style.height = `${Math.min(questionInput.scrollHeight, 160)}px`;
+    });
+
+    topKSlider.addEventListener("input", () => {
+      state.topK = Number(topKSlider.value);
+      topKValue.textContent = state.topK;
+    });
+
+    autoExpandToggle.addEventListener("change", () => {
+      state.autoExpand = autoExpandToggle.checked;
+    });
+
+    newChatBtn.addEventListener("click", () => {
+      chatInner.querySelectorAll(".message").forEach((m) => m.remove());
+      welcomeState.style.display = "flex";
+      questionInput.focus();
+    });
+
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "" : "dark";
+      document.documentElement.dataset.theme = next;
+    });
+
+    renderStarters();
+    loadStatus();
+  </script>
+</body>
+</html>

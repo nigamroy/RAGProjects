@@ -7,7 +7,7 @@ A curated collection of hands-on Retrieval-Augmented Generation (RAG) projects b
 | Project | Description | Interfaces | Stack |
 |---|---|---|---|
 | [Ask Your Notes](./Ask%20Your%20Notes/) | Grounded Q&A over local `.txt` notes with inline `[S#]` citations and fallback handling | CLI (`main.py`), Streamlit UI (`app.py`) | LangChain, Gemini (`gemini-embedding-2-preview` & `gemini-3.5-flash-lite`), In-Memory Vector Store |
-| [Multi-PDF Study Assistant](./Multi-PDF%20Study%20Assistant/) | Multi-PDF Q&A with persistent Chroma index, per-PDF metadata filtering, and physical PDF page citations | CLI (`main.py`) | LangChain, ChromaDB, `pypdf`, Gemini (`gemini-embedding-2-preview` & `gemini-3.5-flash-lite`) |
+| [Multi-PDF Study Assistant](./Multi-PDF%20Study%20Assistant/) | Multi-PDF Q&A with persistent Chroma index, per-PDF metadata filtering, and physical PDF page citations | CLI (`main.py`), Web UI (`server.py`) | LangChain, ChromaDB, `pypdf`, Gemini (`gemini-embedding-2-preview` & `gemini-3.5-flash-lite`) |
 
 ## Quick Start
 
